@@ -218,6 +218,17 @@ h2::before{content:'';width:6px;height:20px;border-radius:3px;background:var(--r
 /* status lights */
 .lights{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .light{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ink2);border-radius:12px;padding:10px 12px}
+.lt{display:flex;align-items:center;gap:8px}
+.lamp{flex:none;width:16px;height:16px;border-radius:50%;display:inline-block;position:relative}
+.lamp::after{content:'';position:absolute;inset:3px 6px 8px 3px;border-radius:50%;background:rgba(255,255,255,.55)}
+.lamp.ok{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.lamp.warn{background:var(--warn);animation:blinkWarn 1.6s ease-in-out infinite}
+.lamp.late{background:var(--late);animation:blinkLate .8s steps(1,end) infinite}
+@keyframes blinkWarn{0%,100%{opacity:1;box-shadow:0 0 8px var(--warn)}50%{opacity:.35;box-shadow:none}}
+@keyframes blinkLate{0%{opacity:1;box-shadow:0 0 10px 2px var(--late)}50%{opacity:.2;box-shadow:none}}
+.light.late{animation:cardLate 1.6s ease-in-out infinite}
+@keyframes cardLate{0%,100%{background:var(--card)}50%{background:var(--late-soft)}}
+@media (prefers-reduced-motion:reduce){.lamp,.light.late{animation:none!important}}
 .light h3{margin:0 0 2px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
 .light p{margin:0;font-size:13.5px;color:var(--ink2)}
 .light.ok{border-left-color:var(--ok)} .light.warn{border-left-color:var(--warn)} .light.late{border-left-color:var(--late)}
@@ -546,7 +557,7 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
   const order = {late:0,warn:1,ok:2};
   $('#statusLead').textContent = `截至 ${md(UPDATED)}：落後 ${lateN} 項、注意 ${STATUS.filter(s=>s.light==='warn').length} 項、正常 ${STATUS.filter(s=>s.light==='ok').length} 項。落後項目排在最前面。`;
   $('#lights').innerHTML = STATUS.slice().sort((a,b)=>order[a.light]-order[b.light]).map(s =>
-    `<div class="light ${s.light}"><h3>${esc(s.area)}<span class="pill ${s.light}">${LT[s.light]}</span></h3><p>${esc(s.note)}</p></div>`).join('');
+    `<div class="light ${s.light}"><h3><span class="lt"><i class="lamp ${s.light}" aria-hidden="true"></i>${esc(s.area)}</span><span class="pill ${s.light}">${LT[s.light]}</span></h3><p>${esc(s.note)}</p></div>`).join('');
 
   // tracker progress
   const cnt = k => TRACKER.filter(t=>t.status===k).length;
