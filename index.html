@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>116年新春團拜 工作看板</title>
+<meta name="description" content="基礎忠恕116年新春團拜（2027/2/10）籌備團隊共用看板：時程、進度燈號、道院配合事項、行動清單。">
+<meta property="og:title" content="116年新春團拜 工作看板">
+<meta property="og:description" content="2027/2/10 初五・忠恕道院｜時程、進度燈號、道院配合事項、行動清單">
+<meta property="og:image" content="https://flyshinny.github.io/quanzhen-newyear-board-116/cover.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* ================================================================
+   看板資料：更新進度只要改這一區，改完記得改 UPDATED 日期
+   狀態 status：todo 未開始 / doing 進行中 / wait 待道院回覆 / done 完成
+   燈號 light：ok 正常 / warn 注意 / late 落後
+   ================================================================ */
+const UPDATED = '2026-12-04';
+const EVENT_DATE = '2027-02-10';
+
+const MILESTONES = [
+  { date:'2026-12-07', title:'第 6 次籌備會', fixed:true },
+  { date:'2026-12-14', title:'補缺角色（現場總指揮、交通、場記）、主視覺副標定案' },
+  { date:'2026-12-15', title:'直播器材採購案報價到期', fixed:true },
+  { date:'2026-12-19', title:'第一次彩排＋初版主持稿', fixed:true },
+  { date:'2026-12-30', title:'點傳師班提出道院配合需求', hard:true },
+  { date:'2026-12-31', title:'報名截止（暫定）', fixed:true },
+  { date:'2027-01-10', title:'交通與道院配合事項定案' },
+  { date:'2027-01-23', title:'第二次彩排（4 機直播完整演練）', fixed:true },
+  { date:'2027-01-24', title:'流程定稿（凍結）' },
+  { date:'2027-02-01', end:'2027-02-04', title:'場佈完成（除夕 2/5 前）', hard:true },
+  { date:'2027-02-03', title:'貴賓名單與頭銜定稿' },
+  { date:'2027-02-09', title:'初四總彩排（8:30 集合）', fixed:true },
+  { date:'2027-02-10', title:'初五新春團拜', fixed:true, main:true },
+  { date:'2027-02-24', title:'核銷完成' },
+  { date:'2027-03-10', title:'檢討會與交接 117 年承辦（瑞周天惠）' },
+];
+
+const STATUS = [
+  { area:'時程與會議', light:'ok', note:'7/6 起每月第一個週一晚上線上開會，已開 5 次，出席 13→34 人。' },
+  { area:'組織分工', light:'ok', note:'12 組對應全真 9 區，每組有負責助理與道院對應窗口。' },
+  { area:'角色集中', light:'warn', note:'少數幹部一人兼 2–3 組（副總幹事兼宣傳、財務；學術兼影音），關鍵週容易卡住。' },
+  { area:'進度追蹤', light:'late', note:'甘特圖停在 9/7 版，除會議外完成率皆 0%；本看板取代甘特圖。' },
+  { area:'節目', light:'warn', note:'11/2 草案國樂團＋6 個節目，結束 12:17。青年大會師手語動唱是否保留、「開天闢地」由誰演出待確認。' },
+  { area:'貴賓時段', light:'warn', note:'市長致詞、福袋、回贈金幣仍「待定」，尚無貴賓遲到的 B 版流程。' },
+  { area:'主視覺', light:'warn', note:'主標「忠恕昂揚」、紅金色調、臨卦紀念幣概念已出；副標三選一未定，宣傳等這一步。' },
+  { area:'宣傳', light:'warn', note:'分工與 4 集短影音腳本已出；宣傳時程、通路、審核窗口未定。' },
+  { area:'祈福', light:'ok', note:'祖師殿 7:30–9:00；平安米 2,300、祈福卡 1,500；動線祖師殿→母堂→八樓。' },
+  { area:'經費', light:'ok', note:'道院預撥 50 萬、實報實銷（不含八樓舞台海報與打卡牆）；核銷期限未定。' },
+  { area:'人事報名', light:'warn', note:'暫定 12/31 截止，只統計全真；便當需分大人／小孩。' },
+  { area:'影音直播', light:'warn', note:'收音需加強；技術彩排未定日期；4 機器材採購案待核定（報價 12/15 到期）。' },
+  { area:'交通停車', light:'late', note:'5 次會議都未討論，尚無負責人。' },
+  { area:'道院配合事項', light:'late', note:'今年尚未建立配合事項表；12/30 點傳師班期限未提及。' },
+];
+
+const GROUPS = ['總幹事','大會主持','禮節組','表演節目組','場地佈置組','學術組','總務組','人事組','公關組','宣傳組','財務組','影音組'];
+
+const TRACKER = [
+  { no:1, item:'單一窗口；邀交通、公關、總務代表出席籌備會', now:'各組已列對應窗口，道院代表尚未出席', groups:['總幹事'], counter:'執行部', due:'2026-12-14', status:'doing' },
+  { no:2, item:'12/30 前於點傳師班提出需宣布的配合事項', now:'會議未提及', groups:['總幹事'], counter:'點傳師班', due:'2026-12-30', status:'todo' },
+  { no:3, item:'主視覺、紀念幣定稿與分工', now:'主標、紀念幣概念已出，副標未定', groups:['學術組','場地佈置組'], counter:'視覺設計組', due:'2026-12-14', status:'doing' },
+  { no:4, item:'8 樓舞台背板、祖師殿打卡牆、祈福亭：誰製作安裝、完工日', now:'不含在 50 萬內，由誰做待確認', groups:['場地佈置組'], counter:'視覺設計組、總務處', due:'2027-01-10', status:'doing' },
+  { no:5, item:'平安米送達日、存放處；祈福卡發放', now:'數量與動線已定', groups:['禮節組'], counter:'堂務處', due:'2027-01-10', status:'doing' },
+  { no:6, item:'母堂、祖師殿供果、音響、桌巾、拜墊；是否有午獻香', now:'供果請忠恕採買已提出', groups:['禮節組'], counter:'堂務處', due:'2027-01-17', status:'doing' },
+  { no:7, item:'遊覽車停車、接駁、交通指揮', now:'尚未討論', groups:['總務組'], counter:'總務處、天曉中隊', due:'2027-01-10', status:'todo' },
+  { no:8, item:'彩排場地：12/19、1/23、2/9＋技術彩排', now:'節目彩排已定，技術彩排未定', groups:['表演節目組','影音組'], counter:'影音多媒體處', due:'2026-12-14', status:'doing' },
+  { no:9, item:'初四住宿、晚餐與早餐、洗碗、便當（大人／小孩分開）', now:'餐點高級部、洗碗人事組，人數待 12/31', groups:['總務組','人事組'], counter:'公關處、學院', due:'2027-01-10', status:'doing' },
+  { no:10, item:'背心、桌巾、茶杯借用', now:'各區統計中，公關組需 22 件', groups:['總務組'], counter:'總務處', due:'2027-01-17', status:'doing' },
+  { no:11, item:'直播網路、YouTube 金鑰、7 樓同步播放', now:'7/19 測試、10/3 培訓，收音待加強；採購案待核定', groups:['影音組'], counter:'影音多媒體處', due:'2027-01-10', status:'doing' },
+  { no:12, item:'8 樓後方音箱、關中門留側門、籤詩／平安籤區位置', now:'未提及', groups:['影音組','場地佈置組'], counter:'總務處', due:'2027-01-17', status:'todo' },
+  { no:13, item:'貴賓名單與頭銜（紙本）、市長抵達時間', now:'流程仍列「待定」', groups:['公關組'], counter:'公關處', due:'2027-02-03', status:'todo' },
+  { no:14, item:'總領導到場時間、祈福文、座位名牌', now:'名牌由道務中心製作', groups:['公關組'], counter:'道務中心', due:'2027-01-24', status:'todo' },
+  { no:15, item:'海外賀詞影片；籤詩提供給工作人員', now:'未提及', groups:['宣傳組'], counter:'道務中心', due:'2026-12-14', status:'todo' },
+];
+
+const ACTIONS = [
+  { text:'指定現場總指揮、交通負責人、場記', groups:['總幹事'], due:'2026-12-07', status:'todo' },
+  { text:'會議改每兩週一次（1 月中起每週），以本看板追蹤進度', groups:['總幹事'], due:'2026-12-07', status:'todo' },
+  { text:'送核直播器材採購案（另案核定，不占活動 50 萬），12/15 前下訂；補充直播收音方式', groups:['影音組','財務組'], due:'2026-12-07', status:'todo' },
+  { text:'建立道院配合事項表，需宣布事項排進 12/30 點傳師班', groups:['總幹事'], due:'2026-12-14', status:'todo' },
+  { text:'節目清單定案：青年大會師去留、「開天闢地」演出單位、名稱與時長對齊介紹稿', groups:['表演節目組'], due:'2026-12-14', status:'todo' },
+  { text:'技術彩排定日；音控 SOP 與音樂清單在第一次技術彩排前定稿', groups:['影音組'], due:'2026-12-14', status:'todo' },
+  { text:'主視覺副標定案並交付宣傳；祈福卡、平安籤、米包裝送印日倒推年前停工日', groups:['學術組','宣傳組','禮節組'], due:'2026-12-14', status:'todo' },
+  { text:'請公關處確認市長是否出席與時段，寫出流程 B 版', groups:['公關組','表演節目組'], due:'2026-12-19', status:'todo' },
+  { text:'報名表加大人／小孩欄位，確認 12/31 截止', groups:['人事組'], due:'2026-12-14', status:'todo' },
+  { text:'經費 50 萬分配到各組，訂核銷期限（活動後兩週內）', groups:['財務組'], due:'2026-12-19', status:'todo' },
+];
+
+const FLOW = [
+  ['08:00','60','工作人員準備、暖場影片',''],
+  ['09:00','5','宣導注意事項',''],
+  ['09:05','25','忠恕國樂團',''],
+  ['09:30','5','參駕・拜年',''],
+  ['09:35','10','貴賓介紹・市長致詞','待定'],
+  ['09:45','5','市長發送賜福福袋','待定'],
+  ['09:50','5','總領導回贈金幣給市長','待定'],
+  ['09:55','15','恭請總領導點傳師慈悲賜導',''],
+  ['10:10','10','總領導發送紅包予各單位（台上合照）',''],
+  ['10:20','25','開天闢地白陽三佛一脈傳','演出單位待確認'],
+  ['10:45','9','旗正山河・揚旗賀新春／盛世芳華・同心舞春風',''],
+  ['10:54','10','舞蹈團表演（韶光月映舞花靈）','時長待對齊'],
+  ['11:03','15','鼓躍三陽（太鼓）',''],
+  ['11:18','4','舞動長虹・羊羊道意長',''],
+  ['11:22','12','全真所屬讀經班表演',''],
+  ['11:34','15','總領導發金幣、賜福紅包、全體大合照',''],
+  ['11:49','13','宣布事項、共同辭駕',''],
+  ['12:02','15','禮成、發放便當、善後復原',''],
+  ['12:17','','表演人員＆工作人員合照',''],
+];
+
+const LESSONS = [
+  ['窗口多頭、分工反覆確認','每組一位道院對口，分工書面確認、寫進追蹤表'],
+  ['待確認事項沒有結案（配合事項表「確認」欄全空）','每項有負責組、截止日、狀態；逾期 3 天總幹事追、7 天上報'],
+  ['市長晚到 30 分，國樂團 8 首未全演','以道親為主體；節目照常，貴賓進電梯才暫停；備 A／B 兩版流程'],
+  ['現場用 LINE 聯繫不即時','對講機分頻道；1F 專人回報貴賓動態；專人陪同總領導'],
+  ['貴賓名單、頭銜臨時口頭告知','2/3 前公關處提供紙本名單，之後只由場控傳遞'],
+  ['音控銜接不順、後方聽不清楚','音控 SOP＋定稿音樂清單；彩排時在後排實測音量'],
+  ['直播畫質差、訊號衰減','4 機同型號＋SDI 長距離傳輸；預演檢查輸出設定與上傳頻寬'],
+  ['入座、噪音、廁所、散場混亂','引導「往前依序坐滿」；關中門留側門；廁所指標；分區退場'],
+  ['兒童便當剩太多','單一報名表，大人／小孩分欄，截止後鎖定'],
+  ['核銷拖延、經驗沒傳承','活動後兩週內核銷；整理執行手冊交接 117 年承辦'],
+];
+</script>
+<style>
+:root{
+  --bg:#faf6ef; --card:#ffffff; --ink:#2a2420; --ink2:#6b6058; --line:#e8dfd2;
+  --red:#a8322a; --red-soft:#f6e3df; --gold:#b8913a; --gold-soft:#f5ecd8;
+  --ok:#2f7d4f; --ok-soft:#e2f2e7; --warn:#b7791f; --warn-soft:#fbefd9; --late:#c0392b; --late-soft:#f9e1de;
+  --blue:#2f6fb0; --blue-soft:#e3eef9; --gray-soft:#efebe5;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --bg:#1b1816; --card:#25211e; --ink:#f1ebe4; --ink2:#b3a89c; --line:#3a332d;
+  --red:#e0675c; --red-soft:#3a2522; --gold:#d9b35c; --gold-soft:#3a3122;
+  --ok:#5fbf86; --ok-soft:#1f3328; --warn:#e3a94a; --warn-soft:#3a2f1c; --late:#ef6f62; --late-soft:#3d2421;
+  --blue:#6fa8e0; --blue-soft:#1f2d3b; --gray-soft:#2d2824;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',-apple-system,'Microsoft JhengHei',sans-serif;line-height:1.6;font-size:15px}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#8f2a23,#b23a2f 60%,#c2873a);color:#fff;padding:28px 0 22px}
+header h1{margin:0;font-size:26px;letter-spacing:.04em}
+header .sub{opacity:.9;margin-top:4px;font-size:14px}
+header .slogan{display:inline-block;margin-top:10px;padding:2px 12px;border:1px solid rgba(255,255,255,.6);border-radius:999px;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink2);padding:6px 12px;border-radius:999px;font-size:14px}
+nav a:hover{background:var(--gray-soft);color:var(--ink)}
+section{padding:26px 0 6px}
+h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+h2::before{content:'';width:6px;height:20px;border-radius:3px;background:var(--red)}
+.lead{color:var(--ink2);margin:0 0 14px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-34px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.kpi .k{font-size:13px;color:var(--ink2)}
+.kpi .v{font-size:30px;font-weight:700;line-height:1.2}
+.kpi .v small{font-size:14px;font-weight:500;color:var(--ink2);margin-left:2px}
+.kpi .d{font-size:13px;color:var(--ink2)}
+.kpi.main .v{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:'';position:absolute;left:92px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:80px 24px 1fr;align-items:start;gap:0 0;padding:6px 0}
+.tl .dt{font-weight:700;text-align:right;padding-right:6px;font-variant-numeric:tabular-nums}
+.tl .dot{width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--ink2);margin:6px auto 0;position:relative;z-index:1}
+.tl .tx{padding-left:6px}
+.tl .tx .tag{font-size:12px;padding:1px 8px;border-radius:999px;margin-left:6px;white-space:nowrap}
+.tl li.past{opacity:.5}
+.tl li.past .dot{background:var(--ink2)}
+.tl li.next .dot{border-color:var(--red);background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+.tl li.next .tx{font-weight:700}
+.tl li.hard .tx b{color:var(--red)}
+.tl li.main .dot{width:16px;height:16px;border-color:var(--gold);background:var(--gold);margin-top:4px}
+.tag.fixed{background:var(--blue-soft);color:var(--blue)}
+.tag.sug{background:var(--gray-soft);color:var(--ink2)}
+.tag.hard{background:var(--red-soft);color:var(--red)}
+.tag.soon{background:var(--red);color:#fff}
+/* status lights */
+.lights{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.light{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ink2);border-radius:12px;padding:10px 12px}
+.light h3{margin:0 0 2px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.light p{margin:0;font-size:13.5px;color:var(--ink2)}
+.light.ok{border-left-color:var(--ok)} .light.warn{border-left-color:var(--warn)} .light.late{border-left-color:var(--late)}
+.pill{font-size:12px;font-weight:500;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.late{background:var(--late-soft);color:var(--late)}
+.pill.todo{background:var(--gray-soft);color:var(--ink2)} .pill.doing{background:var(--blue-soft);color:var(--blue)} .pill.wait{background:var(--warn-soft);color:var(--warn)} .pill.done{background:var(--ok-soft);color:var(--ok)}
+.pill.over{background:var(--late);color:#fff}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-size:13px;color:var(--ink2);align-items:center}
+/* filters */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.filters button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 12px;border-radius:999px;cursor:pointer}
+.filters button.on{background:var(--red);border-color:var(--red);color:#fff}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:500;color:var(--ink2);font-size:13px;border-bottom:2px solid var(--line);padding:8px 8px}
+.tbl td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+.tbl td.n{color:var(--ink2);font-variant-numeric:tabular-nums;width:32px}
+.tbl .now{display:block;color:var(--ink2);font-size:13px;margin-top:2px}
+.tbl .grp{font-size:12px;color:var(--ink2)}
+.tbl .due{white-space:nowrap;font-variant-numeric:tabular-nums}
+.progress{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--gray-soft);margin:4px 0 6px}
+.progress span{display:block;height:100%}
+.ptext{font-size:13px;color:var(--ink2);display:flex;gap:14px;flex-wrap:wrap}
+.ptext i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
+/* actions */
+.acts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.acts li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.acts .meta{font-size:12.5px;color:var(--ink2)}
+.acts .right{text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.flow td:first-child{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.flow tr.vip td{background:var(--warn-soft)}
+.flow tr.show td:nth-child(3){color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lesson{display:grid;grid-template-columns:1fr 24px 1.3fr;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lesson .from{color:var(--ink2)}
+.lesson .ar{color:var(--gold);text-align:center;font-weight:700}
+.org{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.org .card{padding:12px 14px}
+.org h3{margin:0;font-size:15px}
+.org .who{font-size:12.5px;color:var(--ink2)}
+.org p{margin:4px 0 0;font-size:13.5px}
+.org .card.add{border-style:dashed;border-color:var(--red)}
+.org .card.add h3{color:var(--red)}
+.live{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 12px}
+.live .cam{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.live .cam b{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;align-items:center;justify-content:center}
+.live .cam div{font-size:13px;margin-top:4px}
+.live .cam small{color:var(--ink2);font-size:12px}
+.note{font-size:13px;color:var(--ink2)}
+footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--ink2);font-size:13px}
+@media (max-width:760px){
+  header h1{font-size:21px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi .v{font-size:24px}
+  .two{grid-template-columns:1fr}
+  .live{grid-template-columns:repeat(2,1fr)}
+  .tl::before{left:62px}
+  .tl li{grid-template-columns:52px 22px 1fr}
+  .tl .dt{font-size:13px}
+  .lesson{grid-template-columns:1fr;gap:2px}
+  .lesson .ar{display:none}
+  .lesson .to::before{content:'→ ';color:var(--gold);font-weight:700}
+  /* tracker table to cards */
+  .tbl.stack thead{display:none}
+  .tbl.stack tr{display:block;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px;background:var(--card)}
+  .tbl.stack td{display:block;border:0;padding:2px 0}
+  .tbl.stack td.n{display:inline;margin-right:4px}
+  .tbl.stack td.item{display:inline}
+  .tbl.stack td[data-l]::before{content:attr(data-l)'：';color:var(--ink2);font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>116年新春團拜 工作看板</h1>
+    <div class="sub">基礎忠恕・瑞周全真承辦｜2027 年 2 月 10 日（初五）・忠恕道院</div>
+    <span class="slogan">忠恕昂揚</span>
+  </div>
+</header>
+<div class="wrap" style="padding-top:44px">
+  <div class="kpis" id="kpis"></div>
+</div>
+<nav><div class="wrap">
+  <a href="#timeline">時程</a><a href="#status">進度燈號</a><a href="#tracker">道院配合事項</a><a href="#actions">近期行動</a><a href="#flow">當天流程</a><a href="#org">組織分工</a><a href="#live">直播改善</a><a href="#lessons">去年經驗</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="timeline">
+    <h2>時程與里程碑</h2>
+    <p class="lead">12/30 點傳師班與除夕（2/5）前場佈完成是兩道硬截止。紅點＝下一個節點；藍標＝會議已定，灰標＝建議日期。</p>
+    <div class="card"><ul class="tl" id="tl"></ul></div>
+  </section>
+
+  <section id="status">
+    <h2>籌備進度燈號</h2>
+    <p class="lead" id="statusLead"></p>
+    <div class="lights" id="lights"></div>
+  </section>
+
+  <section id="tracker">
+    <h2>道院配合事項追蹤</h2>
+    <p class="lead">每項都要有道院回覆日，「完成」才算結案。點組別只看自己的事項。</p>
+    <div class="card">
+      <div class="progress" id="trBar"></div>
+      <div class="ptext" id="trText"></div>
+    </div>
+    <div style="height:12px"></div>
+    <div class="filters" id="trFilter"></div>
+    <table class="tbl stack" id="trTable">
+      <thead><tr><th>#</th><th>配合事項／目前進度</th><th>負責組</th><th>道院對口</th><th>截止</th><th>狀態</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="actions">
+    <h2>近期行動（12/7 第 6 次籌備會）</h2>
+    <p class="lead">建議在 12/7 會議定人、定日期；逾期項目以紅色標示。</p>
+    <div class="filters" id="acFilter"></div>
+    <ul class="acts" id="acts"></ul>
+  </section>
+
+  <section id="flow">
+    <h2>當天流程（11/2 草案）</h2>
+    <p class="lead">出場順序暫定，結束約 12:17。黃底＝貴賓時段仍待定，須另備貴賓遲到的 B 版。</p>
+    <div class="card" style="overflow-x:auto">
+      <table class="tbl flow" id="flowT"><thead><tr><th>時間</th><th>分</th><th>內容</th><th>備註</th></tr></thead><tbody></tbody></table>
+    </div>
+    <p class="note">另：祖師殿祈福 07:30–09:00（平安米、祈福卡），10:00 收祈福卡；動線 祖師殿 → 母堂 → 八樓會場。彩排 12/19、1/23、2/9（8:30 集合、9:00 開始）。</p>
+  </section>
+
+  <section id="org">
+    <h2>組織分工與道院對口</h2>
+    <p class="lead">12 組對應全真 9 區；虛線框為建議增設的三個角色。各組成員名單請見籌備會議紀錄。</p>
+    <div class="org" id="org"></div>
+  </section>
+
+  <section id="live">
+    <h2>直播改善與器材採購</h2>
+    <p class="lead">去年檢討「直播畫質非常不好、訊號衰減」。12/1 影音組提出 4 機直播器材採購案（含稅約 56 萬，報價 12/15 到期），補上畫面來源與長距離傳輸；收音、直播設定、長時間供電需另外處理。</p>
+    <div class="live">
+      <div class="cam"><b>1</b><div>中央・全景</div><small>第 14、15 排間走道</small></div>
+      <div class="cam"><b>2</b><div>中央・特寫</div><small>70-200mm＋2 倍增距</small></div>
+      <div class="cam"><b>3</b><div>左側走道</div><small>操持人員／側拍舞台</small></div>
+      <div class="cam"><b>4</b><div>舞台下左側</div><small>近拍台上與座位區</small></div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:15px;color:var(--ok)">採購案補上的</h3>
+        <ul style="margin:0;padding-left:20px;font-size:14px">
+          <li>4 台同型號全片幅相機＋F2.8 鏡頭：暗場清楚、切換膚色一致</li>
+          <li>HDMI→SDI 長距離傳輸到第 34 排控台（前次已購 2 組＋本次 2 組＝4 路）</li>
+          <li>器材歸道院所有，不再靠私人借用（原本 3 台私人相機年底歸還）</li>
+          <li>雙卡同步錄影、備用電池</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:15px;color:var(--late)">仍須另外處理</h3>
+        <ul style="margin:0;padding-left:20px;font-size:14px">
+          <li>直播聲音直接取自音控台，彩排用耳機監聽</li>
+          <li>預演檢查輸出解析度、碼率與現場上傳頻寬</li>
+          <li>相機長時間供電（假電池＋變壓器），避免直播中換電</li>
+          <li>採購 56 萬超過活動 50 萬，應另案核定</li>
+          <li>1 月上旬到貨，1/23 彩排起 4 機完整演練；人力：攝影 4＋導播 1＋監看 1</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">採購案說明頁：<a href="https://flyshinny.github.io/quanzhen-newyear-camera-116/" target="_blank" rel="noopener">116 新春團拜直播器材採購案</a></p>
+  </section>
+
+  <section id="lessons">
+    <h2>去年經驗 → 今年對策</h2>
+    <p class="lead">取自 115 年檢討會議（115/4/12）與道院配合事項第 4 版。</p>
+    <div class="card" id="lessonsBox"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  資料更新：<span id="upd"></span>｜來源：116 年新春團拜第 1–5 次籌備會議紀錄、2027 籌備規劃檔（9/7 版）、宣傳組工作整理、直播器材採購案、115 年檢討會議紀錄。<br>
+  本頁僅供籌備團隊內部參考，請勿轉傳至公開群組。
+</div></footer>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const ST = {todo:'未開始', doing:'進行中', wait:'待道院回覆', done:'完成'};
+  const LT = {ok:'正常', warn:'注意', late:'落後'};
+  const tzToday = () => { const s = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'}); return s; };
+  const today = new URLSearchParams(location.search).get('today') || tzToday();
+  const dnum = s => Date.parse(s + 'T00:00:00Z') / 864e5;
+  const diff = (a,b) => Math.round(dnum(a) - dnum(b));
+  const md = s => `${+s.slice(5,7)}/${+s.slice(8,10)}`;
+  const wk = s => '日一二三四五六'[new Date(s+'T00:00:00Z').getUTCDay()];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  $('#upd').textContent = UPDATED;
+
+  // KPIs
+  const left = diff(EVENT_DATE, today);
+  const next = MILESTONES.find(m => dnum(m.end || m.date) >= dnum(today) && !m.main) || MILESTONES.find(m=>m.main);
+  const nextIn = diff(next.date, today);
+  const doneN = TRACKER.filter(t=>t.status==='done').length;
+  const overdue = TRACKER.filter(t=>t.status!=='done' && dnum(t.due) < dnum(today)).length + ACTIONS.filter(a=>a.status!=='done' && dnum(a.due) < dnum(today)).length;
+  const lateN = STATUS.filter(s=>s.light==='late').length;
+  $('#kpis').innerHTML = `
+    <div class="kpi main"><div class="k">距初五團拜</div><div class="v">${left>0?left:left===0?'今天':'已結束'}${left>0?'<small>天</small>':''}</div><div class="d">2027/2/10（三）</div></div>
+    <div class="kpi"><div class="k">下一個節點</div><div class="v">${nextIn<=0?'今天':nextIn}${nextIn>0?'<small>天後</small>':''}</div><div class="d">${md(next.date)} ${esc(next.title)}</div></div>
+    <div class="kpi"><div class="k">道院配合事項完成</div><div class="v">${doneN}<small>／${TRACKER.length}</small></div><div class="d">逾期 ${overdue} 項（含行動清單）</div></div>
+    <div class="kpi"><div class="k">進度燈號</div><div class="v" style="color:var(--late)">${lateN}<small>項落後</small></div><div class="d">注意 ${STATUS.filter(s=>s.light==='warn').length}・正常 ${STATUS.filter(s=>s.light==='ok').length}</div></div>`;
+
+  // timeline
+  let nextMarked = false;
+  $('#tl').innerHTML = MILESTONES.map(m => {
+    const endD = m.end || m.date;
+    const past = dnum(endD) < dnum(today);
+    let cls = past ? 'past' : '';
+    if (!past && !nextMarked){ cls += ' next'; nextMarked = true; }
+    if (m.hard) cls += ' hard';
+    if (m.main) cls += ' main';
+    const dIn = diff(m.date, today);
+    const tags = [];
+    if (m.hard) tags.push('<span class="tag hard">硬截止</span>');
+    else if (m.fixed) tags.push('<span class="tag fixed">已定</span>');
+    else tags.push('<span class="tag sug">建議</span>');
+    if (!past && dIn>=0 && dIn<=7) tags.push(`<span class="tag soon">${dIn===0?'今天':dIn+' 天後'}</span>`);
+    const dt = m.end ? `${md(m.date)}–${md(m.end)}` : `${md(m.date)}<span style="font-weight:400;color:var(--ink2);font-size:12px">（${wk(m.date)}）</span>`;
+    return `<li class="${cls}"><div class="dt">${dt}</div><div><div class="dot"></div></div><div class="tx"><b>${esc(m.title)}</b>${tags.join('')}</div></li>`;
+  }).join('');
+
+  // lights
+  const order = {late:0,warn:1,ok:2};
+  $('#statusLead').textContent = `截至 ${md(UPDATED)}：落後 ${lateN} 項、注意 ${STATUS.filter(s=>s.light==='warn').length} 項、正常 ${STATUS.filter(s=>s.light==='ok').length} 項。落後項目排在最前面。`;
+  $('#lights').innerHTML = STATUS.slice().sort((a,b)=>order[a.light]-order[b.light]).map(s =>
+    `<div class="light ${s.light}"><h3>${esc(s.area)}<span class="pill ${s.light}">${LT[s.light]}</span></h3><p>${esc(s.note)}</p></div>`).join('');
+
+  // tracker progress
+  const cnt = k => TRACKER.filter(t=>t.status===k).length;
+  const colors = {done:'var(--ok)',wait:'var(--warn)',doing:'var(--blue)',todo:'var(--line)'};
+  $('#trBar').innerHTML = ['done','wait','doing','todo'].map(k => `<span style="width:${cnt(k)/TRACKER.length*100}%;background:${colors[k]}"></span>`).join('');
+  $('#trText').innerHTML = ['done','wait','doing','todo'].map(k => `<span><i style="background:${colors[k]}"></i>${ST[k]} ${cnt(k)}</span>`).join('');
+
+  function filterBar(el, items, onPick){
+    const used = GROUPS.filter(g => items.some(i => i.groups.includes(g)));
+    const btns = ['全部', ...used];
+    el.innerHTML = btns.map((g,i)=>`<button type="button" data-g="${esc(g)}" class="${i===0?'on':''}">${esc(g)}</button>`).join('');
+    el.addEventListener('click', e => {
+      const b = e.target.closest('button'); if(!b) return;
+      el.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b));
+      onPick(b.dataset.g);
+    });
+  }
+  const statusPill = (st, due) => {
+    const over = st!=='done' && dnum(due) < dnum(today);
+    return `<span class="pill ${st}">${ST[st]}</span>${over?' <span class="pill over">逾期</span>':''}`;
+  };
+  function renderTracker(g){
+    const rows = TRACKER.filter(t => g==='全部' || t.groups.includes(g));
+    $('#trTable tbody').innerHTML = rows.map(t => `<tr>
+      <td class="n">${t.no}</td>
+      <td class="item"><b>${esc(t.item)}</b><span class="now">${esc(t.now)}</span></td>
+      <td data-l="負責組">${esc(t.groups.join('、'))}</td>
+      <td data-l="道院對口">${esc(t.counter)}</td>
+      <td data-l="截止" class="due">${md(t.due)}</td>
+      <td>${statusPill(t.status,t.due)}</td></tr>`).join('');
+  }
+  filterBar($('#trFilter'), TRACKER, renderTracker); renderTracker('全部');
+
+  function renderActs(g){
+    const rows = ACTIONS.filter(a => g==='全部' || a.groups.includes(g)).sort((a,b)=>dnum(a.due)-dnum(b.due));
+    $('#acts').innerHTML = rows.map(a => `<li><div><div>${esc(a.text)}</div><div class="meta">${esc(a.groups.join('、'))}</div></div>
+      <div class="right"><span class="due" style="font-size:13px">${md(a.due)} 前</span>${statusPill(a.status,a.due)}</div></li>`).join('');
+  }
+  filterBar($('#acFilter'), ACTIONS, renderActs); renderActs('全部');
+
+  // flow
+  $('#flowT tbody').innerHTML = FLOW.map(r => {
+    const vip = r[3]==='待定';
+    return `<tr class="${vip?'vip':''}"><td>${r[0]}</td><td>${r[1]}</td><td>${esc(r[2])}</td><td class="note">${esc(r[3])}</td></tr>`;
+  }).join('');
+
+  // org
+  const ORG = [
+    ['總幹事／副總幹事','統籌、進度、對主辦回報','執行部、公關處','維護本看板與追蹤表'],
+    ['大會主持','流程投影片、主持稿、串場','—','初版主持稿 12/19；需貴賓名單與 B 版串場詞'],
+    ['禮節組','天龍','堂務處','祈福卡年前送印、母堂與祖師殿獻供'],
+    ['表演節目組','天如','影音多媒體處','節目清單與時間定案；國樂團曲目分必演／可刪'],
+    ['場地設計與佈置組','天選','視覺設計組','祈福亭數量、場佈日期與道院分工'],
+    ['學術組','天儲','執行部、公關處','主視覺、邀請函、平安籤、米包裝'],
+    ['總務組','參健','總務處','交通安排需專人並對接天曉中隊'],
+    ['人事組','天隆','公關處','報名分大人／小孩、住宿、用餐、洗碗'],
+    ['公關組','德容','公關處','貴賓名單截止、專人陪同總領導'],
+    ['影片製作及宣傳','至善','忠恕小編','宣傳時程與通路、審核窗口'],
+    ['財務組','—','執行部','經費分配、核銷期限'],
+    ['影音組','全真影音組','影音多媒體處','技術彩排、音控 SOP、直播收音'],
+  ];
+  const ADD = [
+    ['現場總指揮','初五當天唯一裁決者；貴賓遲到時啟動 B 版'],
+    ['交通','停車場分配、遊覽車接駁（去年初四第一停車場管制）'],
+    ['場記','彩排與當天記錄實際時間與差異，作為檢討依據'],
+  ];
+  $('#org').innerHTML = ORG.map(o => `<div class="card"><h3>${esc(o[0])}</h3><div class="who">${esc(o[1])}｜對口：${esc(o[2])}</div><p>${esc(o[3])}</p></div>`).join('')
+    + ADD.map(o => `<div class="card add"><h3>建議增設：${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join('');
+
+  // lessons
+  $('#lessonsBox').innerHTML = LESSONS.map(l => `<div class="lesson"><div class="from">${esc(l[0])}</div><div class="ar">→</div><div class="to">${esc(l[1])}</div></div>`).join('');
+})();
+</script>
+</body>
+</html>
