@@ -2,10 +2,14 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<script>
+/* 在 LINE 內開啟時，自動改用手機預設瀏覽器（LINE 官方參數 openExternalBrowser=1） */
+(function(){var u=navigator.userAgent||'';if(/\bLine\//i.test(u)&&!/openExternalBrowser=1/.test(location.search)){var q=location.search?location.search+'&':'?';location.replace(location.pathname+q+'openExternalBrowser=1'+location.hash);}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>116年新春團拜 工作看板</title>
-<meta name="description" content="基礎忠恕116年新春團拜（2027/2/10）籌備團隊共用看板：時程、進度燈號、道院配合事項、行動清單。">
+<meta name="description" content="基礎忠恕116年新春團拜（2027/2/10）籌備團隊共用看板：進度甘特圖、時程、進度燈號、道院配合事項、行動清單。">
 <meta property="og:title" content="116年新春團拜 工作看板">
 <meta property="og:description" content="2027/2/10 初五・忠恕道院｜時程、進度燈號、道院配合事項、行動清單">
 <meta property="og:image" content="https://flyshinny.github.io/quanzhen-newyear-board-116/cover.png">
@@ -54,6 +58,37 @@ const STATUS = [
   { area:'影音直播', light:'warn', note:'收音需加強；技術彩排未定日期；4 機器材採購案待核定（報價 12/15 到期）。' },
   { area:'交通停車', light:'late', note:'5 次會議都未討論，尚無負責人。' },
   { area:'道院配合事項', light:'late', note:'今年尚未建立配合事項表；12/30 點傳師班期限未提及。' },
+];
+
+/* 甘特圖：每列一項工作。start 開始、end 截止（同一天＝單日節點）
+   status 同上；頁面自動判斷警示：
+   紅＝已過截止未完成，或已過開始日仍未開始；橘＝7 天內到期且未完成 */
+const GANTT = [
+  { g:'總幹事', t:'補缺角色（總指揮、交通、場記）', start:'2026-12-01', end:'2026-12-14', status:'todo' },
+  { g:'總幹事', t:'道院配合事項表＋點傳師班提出', start:'2026-12-07', end:'2026-12-30', status:'todo' },
+  { g:'學術組', t:'主視覺副標定案', start:'2026-11-02', end:'2026-12-14', status:'doing' },
+  { g:'學術組', t:'祈福卡、平安籤、米包裝送印', start:'2026-12-14', end:'2027-01-17', status:'todo' },
+  { g:'宣傳組', t:'海外賀詞影片', start:'2026-12-07', end:'2027-01-24', status:'todo' },
+  { g:'宣傳組', t:'宣傳短影音上線', start:'2026-12-14', end:'2027-02-09', status:'todo' },
+  { g:'表演節目組', t:'節目清單與時長定案', start:'2026-11-02', end:'2026-12-14', status:'doing' },
+  { g:'表演節目組', t:'彩排→流程凍結', start:'2026-12-19', end:'2027-01-24', status:'todo' },
+  { g:'公關組', t:'市長時段確認＋B 版流程', start:'2026-12-07', end:'2026-12-19', status:'todo' },
+  { g:'公關組', t:'貴賓名單與頭銜（紙本）', start:'2027-01-10', end:'2027-02-03', status:'todo' },
+  { g:'影音組', t:'直播器材核定下訂', start:'2026-12-01', end:'2026-12-15', status:'doing' },
+  { g:'影音組', t:'技術彩排、音控 SOP', start:'2026-12-07', end:'2027-01-23', status:'todo' },
+  { g:'影音組', t:'器材到貨→4 機演練', start:'2026-12-15', end:'2027-01-23', status:'todo' },
+  { g:'人事組', t:'報名（大人／小孩分欄）', start:'2026-11-02', end:'2026-12-31', status:'doing' },
+  { g:'人事組', t:'初四住宿、用餐、便當', start:'2027-01-01', end:'2027-01-24', status:'todo' },
+  { g:'總務組', t:'交通停車與接駁', start:'2026-12-07', end:'2027-01-10', status:'todo' },
+  { g:'總務組', t:'背心、桌巾、茶杯借用', start:'2026-11-02', end:'2027-01-17', status:'doing' },
+  { g:'禮節組', t:'平安米、供品、祈福動線', start:'2026-11-02', end:'2027-01-17', status:'doing' },
+  { g:'場地佈置組', t:'背板、打卡牆、祈福亭製作', start:'2026-12-14', end:'2027-01-31', status:'doing' },
+  { g:'場地佈置組', t:'場佈（除夕前完成）', start:'2027-02-01', end:'2027-02-04', status:'todo' },
+  { g:'財務組', t:'經費分配到各組', start:'2026-12-07', end:'2026-12-19', status:'todo' },
+  { g:'財務組', t:'核銷', start:'2027-02-10', end:'2027-02-24', status:'todo' },
+  { g:'全體', t:'初四總彩排', start:'2027-02-09', end:'2027-02-09', status:'todo' },
+  { g:'全體', t:'初五新春團拜', start:'2027-02-10', end:'2027-02-10', status:'todo' },
+  { g:'全體', t:'檢討會與交接', start:'2027-02-24', end:'2027-03-10', status:'todo' },
 ];
 
 const GROUPS = ['總幹事','大會主持','禮節組','表演節目組','場地佈置組','學術組','總務組','人事組','公關組','宣傳組','財務組','影音組'];
@@ -232,6 +267,45 @@ h2::before{content:'';width:6px;height:20px;border-radius:3px;background:var(--r
 .live .cam div{font-size:13px;margin-top:4px}
 .live .cam small{color:var(--ink2);font-size:12px}
 .note{font-size:13px;color:var(--ink2)}
+/* gantt */
+.alert{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}
+.alert div{border-radius:12px;padding:10px 14px;font-size:14px;border:1px solid var(--line);background:var(--card)}
+.alert b{display:block;font-size:26px;line-height:1.2}
+.alert .a-late{background:var(--late);border-color:var(--late);color:#fff}
+.alert .a-late.zero{background:var(--card);color:var(--ink2);border-color:var(--line)}
+.alert .a-soon{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.alert ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.gwrap{padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gchart{min-width:820px;position:relative;font-size:13px}
+.grow{display:grid;grid-template-columns:200px 1fr;border-bottom:1px solid var(--line);min-height:34px}
+.grow:last-child{border-bottom:0}
+.glab{position:sticky;left:0;z-index:2;background:var(--card);padding:6px 10px;border-right:1px solid var(--line);line-height:1.35}
+.glab .gg{font-size:11.5px;color:var(--ink2)}
+.glab .gw{font-size:11px;font-weight:700;padding:0 6px;border-radius:999px;margin-left:4px;white-space:nowrap}
+.glab .gw.late{background:var(--late);color:#fff}
+.glab .gw.soon{background:var(--warn);color:#fff}
+.gtrack{position:relative}
+.gbar{position:absolute;top:50%;height:16px;margin-top:-8px;border-radius:5px;min-width:6px}
+.gbar.todo{background:var(--line)}
+.gbar.doing{background:var(--blue)}
+.gbar.wait{background:var(--warn)}
+.gbar.done{background:var(--ok)}
+.gbar.soon{background:var(--warn);box-shadow:0 0 0 2px var(--warn-soft)}
+.gbar.late{background:var(--late);box-shadow:0 0 0 2px var(--late-soft)}
+.gbar.pt{width:14px!important;height:14px;margin-top:-7px;margin-left:-7px;border-radius:2px;transform:rotate(45deg)}
+.ghead{position:sticky;top:0;z-index:3;background:var(--card);font-size:12px;color:var(--ink2)}
+.ghead .gtrack{height:48px}
+.gm{position:absolute;top:0;height:100%;border-left:1px solid var(--line);padding:8px 0 0 4px;white-space:nowrap}
+.gm b{color:var(--ink);font-weight:700}
+.ggrid{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line);opacity:.7}
+.gtoday{position:absolute;top:0;bottom:0;width:2px;background:var(--late);z-index:1}
+.gtoday span{position:absolute;top:26px;left:4px;background:var(--late);color:#fff;font-size:11px;padding:0 6px;border-radius:4px;white-space:nowrap}
+.grow.grp-sep{border-top:2px solid var(--line)}
+@media (max-width:760px){
+  .alert{grid-template-columns:1fr}
+  .grow{grid-template-columns:130px 1fr}
+  .glab{font-size:12px;padding:5px 6px}
+}
 footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--ink2);font-size:13px}
 @media (max-width:760px){
   header h1{font-size:21px}
@@ -267,10 +341,18 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
   <div class="kpis" id="kpis"></div>
 </div>
 <nav><div class="wrap">
-  <a href="#timeline">時程</a><a href="#status">進度燈號</a><a href="#tracker">道院配合事項</a><a href="#actions">近期行動</a><a href="#flow">當天流程</a><a href="#org">組織分工</a><a href="#live">直播改善</a><a href="#lessons">去年經驗</a>
+  <a href="#gantt">甘特圖</a><a href="#timeline">時程</a><a href="#status">進度燈號</a><a href="#tracker">道院配合事項</a><a href="#actions">近期行動</a><a href="#flow">當天流程</a><a href="#org">組織分工</a><a href="#live">直播改善</a><a href="#lessons">去年經驗</a>
 </div></nav>
 
 <main class="wrap">
+  <section id="gantt">
+    <h2>進度甘特圖</h2>
+    <p class="lead">紅線＝今天。紅色＝已逾期或該開始還沒開始；橘色＝7 天內到期；藍＝進行中；綠＝完成；灰＝尚未到開始日。</p>
+    <div class="alert" id="gAlert"></div>
+    <div class="card gwrap"><div class="gchart" id="gChart"></div></div>
+    <p class="note">手機可左右滑動看後面的月份。</p>
+  </section>
+
   <section id="timeline">
     <h2>時程與里程碑</h2>
     <p class="lead">12/30 點傳師班與除夕（2/5）前場佈完成是兩道硬截止。紅點＝下一個節點；藍標＝會議已定，灰標＝建議日期。</p>
@@ -411,6 +493,54 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
     const dt = m.end ? `${md(m.date)}–${md(m.end)}` : `${md(m.date)}<span style="font-weight:400;color:var(--ink2);font-size:12px">（${wk(m.date)}）</span>`;
     return `<li class="${cls}"><div class="dt">${dt}</div><div><div class="dot"></div></div><div class="tx"><b>${esc(m.title)}</b>${tags.join('')}</div></li>`;
   }).join('');
+
+  // gantt
+  (function(){
+    const S = '2026-11-23', E = '2027-03-14';
+    const span = dnum(E) - dnum(S) + 1;
+    const pct = d => Math.max(0, Math.min(100, (dnum(d) - dnum(S)) / span * 100));
+    const T = dnum(today);
+    const judge = r => {
+      if (r.status === 'done') return {cls:'done'};
+      if (dnum(r.end) < T) return {cls:'late', w:`逾期 ${T - dnum(r.end)} 天`};
+      if (r.status === 'todo' && dnum(r.start) < T) return {cls:'late', w:'該開始未開始'};
+      const left = dnum(r.end) - T;
+      if (left <= 7) return {cls:'soon', w: left === 0 ? '今天到期' : `${left} 天到期`};
+      return {cls:r.status};
+    };
+    const rows = GANTT.map(r => Object.assign({}, r, judge(r)));
+    const lateR = rows.filter(r => r.cls === 'late'), soonR = rows.filter(r => r.cls === 'soon');
+    const doneN = rows.filter(r => r.status === 'done').length;
+    const li = a => a.length ? '<ul>' + a.map(r => `<li>${esc(r.g)}：${esc(r.t)}（${esc(r.w)}）</li>`).join('') + '</ul>' : '';
+    $('#gAlert').innerHTML =
+      `<div class="a-late${lateR.length ? '' : ' zero'}">落後警示<b>${lateR.length} 項</b>${li(lateR)}</div>` +
+      `<div class="a-soon">7 天內到期<b>${soonR.length} 項</b>${li(soonR)}</div>` +
+      `<div>整體完成<b>${doneN}／${rows.length}</b><span class="note">進行中 ${rows.filter(r => r.status === 'doing').length} 項</span></div>`;
+
+    // month labels + week grid
+    let head = '', grid = '';
+    for (let d = dnum(S); d <= dnum(E); d++) {
+      const dt = new Date(d * 864e5), ds = dt.toISOString().slice(0, 10);
+      if (dt.getUTCDate() === 1) head += `<div class="gm" style="left:${pct(ds)}%"><b>${dt.getUTCMonth() + 1} 月</b></div>`;
+      if (dt.getUTCDay() === 1) {
+        grid += `<div class="ggrid" style="left:${pct(ds)}%"></div>`;
+        if (dt.getUTCDate() > 4 && dt.getUTCDate() < 26) head += `<div class="gm" style="left:${pct(ds)}%;border-left-color:transparent">${md(ds)}</div>`;
+      }
+    }
+    const showToday = T >= dnum(S) && T <= dnum(E);
+    const todayL = showToday ? `<div class="gtoday" style="left:${pct(today)}%"></div>` : '';
+    let html = `<div class="grow ghead"><div class="glab"><b>組別／工作</b></div><div class="gtrack">${head}${showToday ? `<div class="gtoday" style="left:${pct(today)}%"><span>今天 ${md(today)}</span></div>` : ''}</div></div>`;
+    let prevG = '';
+    rows.forEach(r => {
+      const pt = r.start === r.end;
+      const end1 = new Date((dnum(r.end) + 1) * 864e5).toISOString().slice(0, 10);
+      const left = pct(r.start), w = pct(end1) - left;
+      const bar = `<div class="gbar ${r.cls}${pt ? ' pt' : ''}" style="left:${pt ? pct(r.start) + (100 / span / 2) : left}%;width:${w}%" title="${esc(r.t)}：${md(r.start)}–${md(r.end)}"></div>`;
+      html += `<div class="grow${r.g !== prevG && prevG ? ' grp-sep' : ''}"><div class="glab">${esc(r.t)}${r.w ? `<span class="gw ${r.cls}">${esc(r.w)}</span>` : ''}<div class="gg">${esc(r.g)}・${md(r.start)}${pt ? '' : '–' + md(r.end)}</div></div><div class="gtrack">${grid}${todayL}${bar}</div></div>`;
+      prevG = r.g;
+    });
+    $('#gChart').innerHTML = html;
+  })();
 
   // lights
   const order = {late:0,warn:1,ok:2};
