@@ -22,21 +22,23 @@
    狀態 status：todo 未開始 / doing 進行中 / wait 待道院回覆 / done 完成
    燈號 light：ok 正常 / warn 注意 / late 落後
    ================================================================ */
-const UPDATED = '2026-12-11';  // 含總務組工作內容（12/11 收到）
+const UPDATED = '2026-12-17';  // 第 6 次會議紀錄＋LINE 群組（12/7–12/17）
 const EVENT_DATE = '2027-02-10';
 
 const MILESTONES = [
   { date:'2026-12-07', title:'第 6 次籌備會（出席 32 人）', fixed:true },
-  { date:'2026-12-13', title:'邀請卡印出交件、第一波宣傳影片「好了沒？」', fixed:true },
+  { date:'2026-12-13', title:'邀請函交道院公關處（已完成）、第一波宣傳影片「好了沒？」', fixed:true },
   { date:'2026-12-14', title:'補缺角色（現場總指揮、交通、場記、場控）' },
   { date:'2026-12-15', title:'直播器材採購案報價到期', fixed:true },
-  { date:'2026-12-19', title:'第一次彩排（8:30 集合）＋初版主持稿', fixed:true },
+  { date:'2026-12-19', title:'第一次彩排（9:00 到達）；最終版流程須在此前公布', fixed:true },
   { date:'2026-12-30', title:'點傳師班提出道院配合需求', hard:true },
   { date:'2026-12-31', title:'各區回報初四住宿用餐人數；報名截止（暫定）', fixed:true },
   { date:'2027-01-04', title:'第 7 次籌備會（線上）', fixed:true },
   { date:'2027-01-10', title:'交通與道院配合事項定案' },
   { date:'2027-01-15', title:'各區回覆初五觀禮人數、服務／表演人員出席', fixed:true },
+  { date:'2027-01-15', end:'2027-01-20', title:'八樓新購投影機到貨（1 月中旬），測試與吊架' },
   { date:'2027-01-23', title:'第二次彩排（4 機直播完整演練）', fixed:true },
+  { date:'2027-01-27', title:'直播網路頻寬向資訊總部申請最後期限（活動前兩週）', hard:true },
   { date:'2027-01-24', title:'流程定稿（凍結）' },
   { date:'2027-01-25', title:'加開籌備會', fixed:true },
   { date:'2027-01-31', title:'技術彩排（含住宿）；各區出席名單收齊', fixed:true },
@@ -49,18 +51,18 @@ const MILESTONES = [
 ];
 
 const STATUS = [
-  { area:'時程與會議', light:'warn', note:'已開 6 次（12/7 出席 32 人）。下次 1/4、加開 1/25；12/7 到 1/4 隔 4 週，12/30 點傳師班期限落在空檔。' },
+  { area:'時程與會議', light:'warn', note:'已開 6 次（12/7 出席 32 人），下次 1/4、加開 1/25。會議之間靠 LINE 群組討論，決議散在對話裡，請以本看板「待辦與交辦」追蹤。' },
   { area:'組織分工', light:'ok', note:'12 組對應全真 9 區，每組有負責助理；主持群分 A、B 組輪流主持。' },
   { area:'角色集中', light:'warn', note:'少數幹部一人兼 2–3 組；影音組 12/7 請求另配場控人員，現場總指揮、交通、場記仍未指定。' },
   { area:'進度追蹤', light:'warn', note:'12/7 各組已擬定甘特圖（40 項、以週排程）；尚未回報各項完成度，請以本看板追蹤。' },
-  { area:'節目', light:'warn', note:'總務組文件所附流程節目全標「已確認」，但與 11/2 草案不同：新增扇舞（3 首分 3 時段）、保留青年大會師手語動唱；未列開天闢地、揚旗賀新春、舞動長虹。請表演節目組確認以哪版為準。' },
+  { area:'節目', light:'late', note:'目前有兩版流程：邀請函版（12/8，含開天闢地、舞動長虹）與雲端／總務組版（含扇舞、青年大會師）。12/16 群組已有人詢問以哪版為準，尚未回覆；12/19 彩排前須公布。' },
   { area:'貴賓時段', light:'warn', note:'公關組負責貴賓茶水、八樓約 20 人引導、側梯保留給領導與點傳師；市長時段仍待定，無 B 版流程。' },
-  { area:'主視覺', light:'ok', note:'主視覺 11/8 完成；祈福卡已設計；平安米包裝改橫版微調中；邀請卡 12/13 印出。' },
-  { area:'宣傳', light:'ok', note:'六波 30 秒宣傳影片已排：12/13、12/31、1/10、1/20、1/27、2/4。' },
-  { area:'祈福', light:'ok', note:'七樓祖師殿自由參拜、領祈福卡 → 乾道梯上八樓母堂參駕、領平安米 → 坤道梯下樓。平安米 2,300 份（含包裝每份 32 元）。' },
+  { area:'主視覺', light:'ok', note:'主視覺 11/8 完成；邀請函 12/13 已交道院公關處（貴賓 13 位）；祈福卡 12/17 定稿中（印 2,000 張）；平安米包裝改橫版。' },
+  { area:'宣傳', light:'warn', note:'六波 30 秒宣傳影片已排（12/13 起）；第一波上 FB 時間 12/13 有人詢問，未見回報。暖場影片：開場保留、節目中間不串場，改以全真與忠恕活動影片為主（各單位賀歲影片收集有困難）。' },
+  { area:'祈福', light:'ok', note:'七樓祖師殿自由參拜、領祈福卡 → 乾道梯上八樓母堂參駕、領平安米 → 坤道梯下樓。平安米 2,300 份（含包裝每份 32 元）；祈福卡 2,000 張。' },
   { area:'經費', light:'ok', note:'道院預撥 50 萬、實報實銷；請款發票抬頭與統編已公告，115 年度請款要先告知。分配到各組未提。' },
   { area:'人事報名', light:'ok', note:'報名表已在雲端開放；12/31 回報初四住宿用餐人數（乾坤分開），1/15 回覆觀禮人數，1 月底收齊技術彩排、總彩排、團拜出席名單。' },
-  { area:'影音直播', light:'warn', note:'12/7 定：夾式耳麥事先申請、租用投影機、各表演團體指定窗口並派代表彩排。技術彩排定 1/31。採購案（報價 12/15 到期）仍未提。' },
+  { area:'影音直播', light:'warn', note:'八樓投影機 12/15 改為新購（1 月中旬到貨，吊架由道院負責）。資訊總部提醒：設備須支援 1080i/59.94、額外收音要書面申請、直播網路兩週前申請、各樓層資控室要有專人。技術彩排 1/31。直播器材採購案（報價 12/15 到期）結果未見回報。' },
   { area:'交通停車', light:'warn', note:'交通安排已列入天隆區（人事組）工作，並統計主辦方與大型車輛數；停車、接駁、與天曉中隊的指揮分工仍待確認。' },
   { area:'總務與清潔', light:'ok', note:'參健區管總務、天隆區管人數住宿；彩排與當天人力、2/9–2/10 檢查表、會後 9 區打掃分配都已排定；醫務由道院安排。' },
   { area:'道院配合事項', light:'late', note:'12/7 會議仍未提配合事項表與 12/30 點傳師班；下次會議 1/4 已過期限，須會外處理。' },
@@ -73,18 +75,22 @@ const GANTT = [
   { g:'總幹事', t:'補缺角色（總指揮、場記、場控）', start:'2026-12-01', end:'2026-12-14', status:'todo' },
   { g:'總幹事', t:'道院配合事項表＋點傳師班提出', start:'2026-12-07', end:'2026-12-30', status:'todo' },
   { g:'學術組', t:'主視覺定案', start:'2026-11-02', end:'2026-11-08', status:'done' },
-  { g:'學術組', t:'邀請卡設計印出', start:'2026-11-23', end:'2026-12-13', status:'doing' },
+  { g:'學術組', t:'邀請函設計印出（已交道院公關處）', start:'2026-11-23', end:'2026-12-13', status:'done' },
+  { g:'學術組', t:'祈福卡定稿送印（2,000 張）', start:'2026-12-17', end:'2026-12-24', status:'doing' },
   { g:'學術組', t:'祈福卡、平安籤、米包裝送印', start:'2026-12-07', end:'2027-01-17', status:'doing' },
-  { g:'宣傳組', t:'海外賀詞影片', start:'2026-12-07', end:'2027-01-24', status:'todo' },
+  { g:'宣傳組', t:'暖場影片（全真＋忠恕活動回顧）', start:'2026-12-08', end:'2027-01-23', status:'todo' },
   { g:'宣傳組', t:'六波宣傳影片（12/13 起）', start:'2026-12-13', end:'2027-02-04', status:'doing' },
   { g:'表演節目組', t:'節目清單與時長定案', start:'2026-11-02', end:'2026-12-14', status:'doing' },
+  { g:'表演節目組', t:'公布最終版流程（兩版待統一）', start:'2026-12-16', end:'2026-12-19', status:'todo' },
   { g:'表演節目組', t:'各團體指定影音窗口、彩排代表', start:'2026-12-07', end:'2026-12-19', status:'todo' },
   { g:'表演節目組', t:'彩排→流程凍結', start:'2026-12-19', end:'2027-01-24', status:'todo' },
   { g:'公關組', t:'市長時段確認＋B 版流程', start:'2026-12-07', end:'2026-12-19', status:'todo' },
   { g:'公關組', t:'貴賓名單與頭銜（紙本）', start:'2027-01-10', end:'2027-02-03', status:'todo' },
   { g:'影音組', t:'直播器材核定下訂', start:'2026-12-01', end:'2026-12-15', status:'doing' },
-  { g:'影音組', t:'音控 SOP→技術彩排 1/31', start:'2026-12-07', end:'2027-01-31', status:'todo' },
-  { g:'影音組', t:'器材到貨→4 機演練', start:'2026-12-15', end:'2027-01-23', status:'todo' },
+  { g:'影音組', t:'音控 SOP→技術彩排 1/31', start:'2027-01-04', end:'2027-01-31', status:'todo' },
+  { g:'影音組', t:'器材到貨→4 機演練', start:'2027-01-10', end:'2027-01-23', status:'todo' },
+  { g:'影音組', t:'投影機新購：詢價線材→到貨測試→吊架', start:'2026-12-15', end:'2027-01-23', status:'doing' },
+  { g:'影音組', t:'收音、網路頻寬向資訊總部申請', start:'2026-12-17', end:'2027-01-27', status:'todo' },
   { g:'人事組', t:'報名（雲端報名表已開放）', start:'2026-11-02', end:'2026-12-31', status:'doing' },
   { g:'人事組', t:'各區回報初四住宿用餐人數', start:'2026-12-07', end:'2026-12-31', status:'doing' },
   { g:'人事組', t:'各區觀禮人數、服務／表演人員出席', start:'2026-12-07', end:'2027-01-15', status:'doing' },
@@ -108,39 +114,56 @@ const GROUPS = ['總幹事','大會主持','禮節組','表演節目組','場地
 const TRACKER = [
   { no:1, item:'單一窗口；邀交通、公關、總務代表出席籌備會', now:'12/7 仍無道院代表出席', groups:['總幹事'], counter:'執行部', due:'2026-12-14', status:'doing' },
   { no:2, item:'12/30 前於點傳師班提出需宣布的配合事項', now:'12/7 未提；下次會議 1/4 已過期限', groups:['總幹事'], counter:'點傳師班', due:'2026-12-30', status:'todo' },
-  { no:3, item:'主視覺、紀念幣定稿與分工', now:'主視覺 11/8 完成；紀念幣未提', groups:['學術組','場地佈置組'], counter:'視覺設計組', due:'2026-12-14', status:'doing' },
+  { no:3, item:'主視覺、紀念幣定稿與分工', now:'主視覺 11/8 完成；邀請函 12/13 已交道院公關處', groups:['學術組','場地佈置組'], counter:'視覺設計組', due:'2026-12-14', status:'doing' },
   { no:4, item:'8 樓舞台背板、祖師殿打卡牆、祈福亭：誰製作安裝、完工日', now:'舞台花卉由道院協助；打卡區待設計', groups:['場地佈置組'], counter:'視覺設計組、總務處', due:'2027-01-10', status:'doing' },
   { no:5, item:'平安米送達日、存放處；祈福卡發放', now:'2,300 份含包裝；八樓母堂發米、七樓領祈福卡', groups:['禮節組'], counter:'堂務處', due:'2027-01-10', status:'doing' },
   { no:6, item:'母堂、祖師殿供果、音響、桌巾、拜墊；是否有午獻香', now:'獻供 10 盤；音響由禮節組與影音組協調', groups:['禮節組'], counter:'堂務處', due:'2027-01-17', status:'doing' },
   { no:7, item:'遊覽車停車、接駁、交通指揮', now:'交通安排列天隆區，統計車輛中；指揮與停車未談', groups:['總務組'], counter:'總務處、天曉中隊', due:'2027-01-10', status:'doing' },
-  { no:8, item:'彩排場地：12/19、1/23、2/9＋技術彩排', now:'彩排 12/19、1/23、2/9；技術彩排 1/31 已定', groups:['表演節目組','影音組'], counter:'影音多媒體處', due:'2026-12-14', status:'doing' },
+  { no:8, item:'彩排場地：12/19、1/23、2/9＋技術彩排', now:'道院 12/8 通知 12/19 場地未申請；技術彩排 1/31', groups:['表演節目組','影音組'], counter:'影音多媒體處', due:'2026-12-14', status:'doing' },
   { no:9, item:'初四住宿、晚餐與早餐、洗碗、便當（大人／小孩分開）', now:'天隆區負責；1/31、2/9 寢室盥洗安排，入住發分配表', groups:['總務組','人事組'], counter:'公關處、學院', due:'2027-01-10', status:'doing' },
   { no:10, item:'背心、桌巾、茶杯借用', now:'背心約 250 件，各區向參健區領還（洗淨）；八樓桌巾 14 條', groups:['總務組'], counter:'總務處', due:'2027-01-17', status:'doing' },
-  { no:11, item:'直播網路、YouTube 金鑰、7 樓同步播放', now:'改租投影機；採購案 12/7 未提', groups:['影音組'], counter:'影音多媒體處', due:'2027-01-10', status:'doing' },
+  { no:11, item:'直播網路、YouTube 金鑰、7 樓同步播放', now:'投影機改新購（1 月中旬到貨）；網路須兩週前申請', groups:['影音組'], counter:'影音多媒體處', due:'2027-01-10', status:'doing' },
   { no:12, item:'8 樓後方音箱、關中門留側門、籤詩／平安籤區位置', now:'側梯保留給領導；音箱與門管制未提', groups:['影音組','場地佈置組'], counter:'總務處', due:'2027-01-17', status:'todo' },
-  { no:13, item:'貴賓名單與頭銜（紙本）、市長抵達時間', now:'市長時段仍待定；公關組管貴賓茶水', groups:['公關組'], counter:'公關處', due:'2027-02-03', status:'todo' },
+  { no:13, item:'貴賓名單與頭銜（紙本）、市長抵達時間', now:'邀請函已交公關處（13 位）；市長時段仍待定', groups:['公關組'], counter:'公關處', due:'2027-02-03', status:'todo' },
   { no:14, item:'總領導到場時間、祈福文、座位名牌', now:'名牌由道務中心製作', groups:['公關組'], counter:'道務中心', due:'2027-01-24', status:'todo' },
-  { no:15, item:'海外賀詞影片；籤詩提供給工作人員', now:'12/7 未提', groups:['宣傳組'], counter:'道務中心', due:'2026-12-14', status:'todo' },
+  { no:15, item:'海外賀詞影片；籤詩提供給工作人員', now:'各單位賀歲影片收集有困難，改以活動影片為主', groups:['宣傳組'], counter:'道務中心', due:'2026-12-14', status:'doing' },
 ];
 
+/* 待辦與交辦：text 事項、groups 交辦組別、due 期限、status 狀態、src 來源 */
 const ACTIONS = [
-  { text:'指定現場總指揮、交通負責人、場記（影音組另請求配置場控人員）', groups:['總幹事'], due:'2026-12-07', status:'todo' },
-  { text:'會議改每兩週一次，以本看板追蹤進度（12/7 決議下次 1/4、加開 1/25，中間 4 週空檔）', groups:['總幹事'], due:'2026-12-07', status:'todo' },
-  { text:'送核直播器材採購案（另案核定，不占活動 50 萬），12/15 前下訂；補充直播收音方式', groups:['影音組','財務組'], due:'2026-12-07', status:'todo' },
-  { text:'邀請卡印出交件', groups:['學術組'], due:'2026-12-13', status:'doing' },
-  { text:'第一波 30 秒宣傳影片「好了沒？」上線', groups:['宣傳組'], due:'2026-12-13', status:'doing' },
-  { text:'建立道院配合事項表，需宣布事項排進 12/30 點傳師班', groups:['總幹事'], due:'2026-12-14', status:'todo' },
-  { text:'節目清單定案：總務組文件版（含扇舞、青年大會師，無開天闢地）與 11/2 草案不同，確認以哪版為準並對齊介紹稿', groups:['表演節目組'], due:'2026-12-14', status:'doing' },
-  { text:'技術彩排已定 1/31；音控 SOP 與音樂清單在技術彩排前定稿', groups:['影音組'], due:'2026-12-14', status:'doing' },
-  { text:'主視覺已定（11/8）；祈福卡、平安籤、米包裝（改橫版）送印日倒推年前停工日', groups:['學術組','宣傳組','禮節組'], due:'2026-12-14', status:'doing' },
-  { text:'報名表加大人／小孩欄位，確認 12/31 截止（報名表已開放）', groups:['人事組'], due:'2026-12-14', status:'doing' },
-  { text:'各表演團體指定影音窗口、彩排派代表測收音燈光、夾式耳麥需求提出', groups:['表演節目組','影音組'], due:'2026-12-19', status:'todo' },
-  { text:'請公關處確認市長是否出席與時段，寫出流程 B 版', groups:['公關組','表演節目組'], due:'2026-12-19', status:'todo' },
-  { text:'經費 50 萬分配到各組，訂核銷期限（活動後兩週內）', groups:['財務組'], due:'2026-12-19', status:'todo' },
-  { text:'各區回報初四住宿、用餐人數（表演、服務、工作人員，乾坤分開）', groups:['人事組'], due:'2026-12-31', status:'doing' },
-  { text:'各區回覆初五觀禮人數', groups:['人事組'], due:'2027-01-15', status:'doing' },
-  { text:'背心件數補登（天選、至善、天如、天儲、天隆、光輝尚未填）', groups:['總務組'], due:'2027-01-17', status:'todo' },
-  { text:'收齊技術彩排、總彩排、團拜出席名單；配合公關組統計住宿（乾坤分開）', groups:['人事組'], due:'2027-01-31', status:'doing' },
+  // 總幹事
+  { text:'指定現場總指揮、場記、場控人員；各樓層資控室各派一位操控負責人（不可一人兼多層）', groups:['總幹事'], due:'2026-12-14', status:'todo', src:'12/7 會議；LINE 12/8 資訊總部提醒' },
+  { text:'會議改每兩週一次（目前下次 1/4、加開 1/25，中間 4 週空檔）', groups:['總幹事'], due:'2026-12-07', status:'todo', src:'看板建議' },
+  { text:'建立道院配合事項表，需宣布事項排進 12/30 點傳師班', groups:['總幹事'], due:'2026-12-30', status:'todo', src:'去年檢討' },
+  { text:'決定是否採用「工作人員網頁報名系統」（12/7 已提出，待點傳師與助理決定）', groups:['總幹事','人事組'], due:'2026-12-20', status:'todo', src:'LINE 12/7–12/8' },
+  { text:'回報直播器材採購案是否已核定下訂（報價 12/15 到期）', groups:['影音組','財務組'], due:'2026-12-15', status:'todo', src:'12/1 採購案' },
+  // 表演節目組
+  { text:'公布最終版當天流程：邀請函版（含開天闢地）與雲端／總務組版（含扇舞、青年大會師）不一致，統一後通知各組', groups:['表演節目組'], due:'2026-12-18', status:'todo', src:'LINE 12/8、12/16' },
+  { text:'12/19 彩排：確認道院場地申請（12/8 道院通知未申請）、各節目時間分配、音樂檔交影音組', groups:['表演節目組'], due:'2026-12-18', status:'doing', src:'LINE 12/8、12/16' },
+  { text:'各表演團體指定影音窗口、彩排派代表測收音燈光、夾式耳麥需求提出', groups:['表演節目組','影音組'], due:'2026-12-19', status:'todo', src:'12/7 會議' },
+  // 影音組
+  { text:'八樓投影機改新購：線材與轉接器詢價報價；1 月中旬到貨後測試；吊架由道院負責', groups:['影音組'], due:'2027-01-23', status:'doing', src:'LINE 12/15' },
+  { text:'與表演節目組決定中央投影機、司儀台筆電的訊號線（HDMI 直通或 SDI 到音控室）；設備須支援 1080i/59.94', groups:['影音組','表演節目組'], due:'2027-01-10', status:'todo', src:'LINE 12/8 資訊總部' },
+  { text:'舞台大範圍收音、司儀台筆電收音等額外需求，以書面向資訊總部影音多媒體處申請', groups:['影音組'], due:'2027-01-10', status:'todo', src:'LINE 12/8 資訊總部' },
+  { text:'直播專屬網路頻寬，活動前至少兩週向資訊總部線上平台處申請', groups:['影音組'], due:'2027-01-27', status:'todo', src:'LINE 12/8 資訊總部' },
+  { text:'音控 SOP 與音樂清單在 1/31 技術彩排前定稿', groups:['影音組'], due:'2027-01-24', status:'todo', src:'去年檢討' },
+  // 宣傳組
+  { text:'暖場影片：開場保留、節目中間不串場；製作全真＋忠恕大型活動回顧影片（開場或備用），並公布影片規格', groups:['宣傳組','影音組'], due:'2027-01-23', status:'todo', src:'LINE 12/8' },
+  { text:'回報第一波宣傳影片「好了沒？」上 FB 狀況；準備第二波 12/31「數到 2027」', groups:['宣傳組'], due:'2026-12-31', status:'doing', src:'12/7 會議；LINE 12/13' },
+  // 學術組
+  { text:'祈福卡定稿送印 2,000 張：12×5 公分、打孔 5 公釐、背面空白，6 個勾選項＋留白；掛繩是否由道親自取待確認', groups:['學術組'], due:'2026-12-24', status:'doing', src:'LINE 12/17' },
+  { text:'平安米包裝圖改橫版定稿；平安籤、米包裝送印日倒推年前停工日', groups:['學術組','禮節組'], due:'2026-12-31', status:'doing', src:'12/7 會議' },
+  { text:'邀請函印出並交道院公關處', groups:['學術組'], due:'2026-12-13', status:'done', src:'LINE 12/13' },
+  // 公關、財務
+  { text:'請公關處確認市長是否出席與時段，寫出流程 B 版', groups:['公關組','表演節目組'], due:'2026-12-19', status:'todo', src:'去年檢討' },
+  { text:'經費 50 萬分配到各組，訂核銷期限（活動後兩週內）', groups:['財務組'], due:'2026-12-19', status:'todo', src:'看板建議' },
+  // 人事、總務、場地
+  { text:'各區回報初四住宿、用餐人數（表演、服務、工作人員，乾坤分開）', groups:['人事組'], due:'2026-12-31', status:'doing', src:'12/7 會議' },
+  { text:'各區回覆初五觀禮人數', groups:['人事組'], due:'2027-01-15', status:'doing', src:'12/7 會議' },
+  { text:'收齊技術彩排、總彩排、團拜出席名單；配合公關組統計住宿（乾坤分開）', groups:['人事組'], due:'2027-01-31', status:'doing', src:'總務組工作內容' },
+  { text:'交通：停車、接駁、指揮與天曉中隊對接（交通安排屬天隆區）', groups:['人事組','總務組'], due:'2027-01-10', status:'doing', src:'總務組工作內容' },
+  { text:'背心件數補登（天選、至善、天如、天儲、天隆、光輝尚未填）', groups:['總務組'], due:'2027-01-17', status:'todo', src:'總務組工作內容' },
+  { text:'打卡區設計；舞台花卉佈置與道院確認', groups:['場地佈置組'], due:'2027-01-10', status:'doing', src:'12/7 會議' },
 ];
 
 const FLOW = [   // 依總務組工作內容所附流程（12/11）；與 11/2 草案不同處待表演節目組確認
@@ -274,6 +297,11 @@ h2::before{content:'';width:6px;height:20px;border-radius:3px;background:var(--r
 /* actions */
 .acts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .acts li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.acts .meta .who{color:var(--ink);font-weight:500}
+.acts li.isdone{opacity:.55}
+.filters .cnt{font-size:11px;background:var(--gray-soft);color:var(--ink2);border-radius:999px;padding:0 6px;margin-left:2px}
+.filters .cnt.over{background:var(--late);color:#fff}
+.filters button.on .cnt{background:rgba(255,255,255,.25);color:#fff}
 .acts .meta{font-size:12.5px;color:var(--ink2)}
 .acts .right{text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
 .flow td:first-child{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -372,7 +400,7 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
   <div class="kpis" id="kpis"></div>
 </div>
 <nav><div class="wrap">
-  <a href="#gantt">甘特圖</a><a href="#timeline">時程</a><a href="#status">進度燈號</a><a href="#tracker">道院配合事項</a><a href="#actions">近期行動</a><a href="#flow">當天流程</a><a href="#general">總務分工</a><a href="#org">組織分工</a><a href="#live">直播改善</a><a href="#lessons">去年經驗</a>
+  <a href="#gantt">甘特圖</a><a href="#actions">待辦交辦</a><a href="#timeline">時程</a><a href="#status">進度燈號</a><a href="#tracker">道院配合事項</a><a href="#flow">當天流程</a><a href="#general">總務分工</a><a href="#org">組織分工</a><a href="#live">直播改善</a><a href="#lessons">去年經驗</a>
 </div></nav>
 
 <main class="wrap">
@@ -382,6 +410,13 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
     <div class="alert" id="gAlert"></div>
     <div class="card gwrap"><div class="gchart" id="gChart"></div></div>
     <p class="note">手機可左右滑動看後面的月份。</p>
+  </section>
+
+  <section id="actions">
+    <h2>待辦與交辦（誰要做什麼）</h2>
+    <p class="lead">整理自第 6 次會議紀錄、總務組工作內容與 LINE 群組（12/7–12/17）。點組別只看自己的待辦；數字＝未完成件數，紅色＝已逾期。完成的排在最後。</p>
+    <div class="filters" id="acFilter"></div>
+    <ul class="acts" id="acts"></ul>
   </section>
 
   <section id="timeline">
@@ -411,12 +446,6 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
     </table>
   </section>
 
-  <section id="actions">
-    <h2>近期行動（12/7 第 6 次籌備會）</h2>
-    <p class="lead">建議在 12/7 會議定人、定日期；逾期項目以紅色標示。</p>
-    <div class="filters" id="acFilter"></div>
-    <ul class="acts" id="acts"></ul>
-  </section>
 
   <section id="flow">
     <h2>當天流程（12/11 總務組文件版）</h2>
@@ -665,11 +694,17 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
   filterBar($('#trFilter'), TRACKER, renderTracker); renderTracker('全部');
 
   function renderActs(g){
-    const rows = ACTIONS.filter(a => g==='全部' || a.groups.includes(g)).sort((a,b)=>dnum(a.due)-dnum(b.due));
-    $('#acts').innerHTML = rows.map(a => `<li><div><div>${esc(a.text)}</div><div class="meta">${esc(a.groups.join('、'))}</div></div>
+    const rows = ACTIONS.filter(a => g==='全部' || a.groups.includes(g)).sort((a,b)=>((a.status==='done')-(b.status==='done')) || dnum(a.due)-dnum(b.due));
+    $('#acts').innerHTML = rows.map(a => `<li class="${a.status==='done'?'isdone':''}"><div><div>${esc(a.text)}</div><div class="meta"><b class="who">交辦：${esc(a.groups.join('、'))}</b>${a.src?`・來源：${esc(a.src)}`:''}</div></div>
       <div class="right"><span class="due" style="font-size:13px">${md(a.due)} 前</span>${statusPill(a.status,a.due)}</div></li>`).join('');
   }
   filterBar($('#acFilter'), ACTIONS, renderActs); renderActs('全部');
+  $('#acFilter').querySelectorAll('button').forEach(b => {
+    const g = b.dataset.g;
+    const open = ACTIONS.filter(a => a.status!=='done' && (g==='全部' || a.groups.includes(g)));
+    const over = open.filter(a => dnum(a.due) < dnum(today)).length;
+    b.innerHTML += ` <span class="cnt">${open.length}</span>` + (over?` <span class="cnt over">逾${over}</span>`:'');
+  });
 
   // flow
   $('#flowT tbody').innerHTML = FLOW.map(r => {
