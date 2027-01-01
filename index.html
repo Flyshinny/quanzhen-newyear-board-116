@@ -22,7 +22,8 @@
    狀態 status：todo 未開始 / doing 進行中 / wait 待道院回覆 / done 完成
    燈號 light：ok 正常 / warn 注意 / late 落後
    ================================================================ */
-const UPDATED = '2026-12-17';  // 第 6 次會議紀錄＋LINE 群組（12/7–12/17）
+const UPDATED = '2027-01-01';  // 總務組工作內容 12/31 版
+const STATUS_DATE = '2026-12-17';  // 進度燈號最後一次整理的日期（改 STATUS 時才改）
 const EVENT_DATE = '2027-02-10';
 
 const MILESTONES = [
@@ -123,7 +124,7 @@ const TRACKER = [
   { no:7, item:'遊覽車停車、接駁、交通指揮', now:'交通安排列天隆區，統計車輛中；指揮與停車未談', groups:['總務組'], counter:'總務處、天曉中隊', due:'2027-01-10', status:'doing' },
   { no:8, item:'彩排場地：12/19、1/23、2/9＋技術彩排', now:'道院 12/8 通知 12/19 場地未申請；技術彩排 1/31', groups:['表演節目組','影音組'], counter:'影音多媒體處', due:'2026-12-14', status:'doing' },
   { no:9, item:'初四住宿、晚餐與早餐、洗碗、便當（大人／小孩分開）', now:'天隆區負責；1/31、2/9 寢室盥洗安排，入住發分配表', groups:['總務組','人事組'], counter:'公關處、學院', due:'2027-01-10', status:'doing' },
-  { no:10, item:'背心、桌巾、茶杯借用', now:'背心約 250 件，各區向參健區領還（洗淨）；八樓桌巾 14 條', groups:['總務組'], counter:'總務處', due:'2027-01-17', status:'doing' },
+  { no:10, item:'背心、桌巾、茶杯借用', now:'背心約 250 件，各區到一樓登記領取、洗淨歸還；八樓桌巾 14 條', groups:['總務組'], counter:'總務處', due:'2027-01-17', status:'doing' },
   { no:11, item:'直播網路、YouTube 金鑰、7 樓同步播放', now:'器材採購 12/16 通過；投影機新購 1 月中旬到貨；網路兩週前申請', groups:['影音組'], counter:'影音多媒體處', due:'2027-01-10', status:'doing' },
   { no:12, item:'8 樓後方音箱、關中門留側門、籤詩／平安籤區位置', now:'側梯保留給領導；音箱與門管制未提', groups:['影音組','場地佈置組'], counter:'總務處', due:'2027-01-17', status:'todo' },
   { no:13, item:'貴賓名單與頭銜（紙本）、市長抵達時間', now:'邀請函已交公關處（13 位）；市長時段仍待定', groups:['公關組'], counter:'公關處', due:'2027-02-03', status:'todo' },
@@ -150,6 +151,7 @@ const ACTIONS = [
   { text:'舞台大範圍收音、司儀台筆電收音等額外需求，以書面向資訊總部影音多媒體處申請', groups:['影音組'], due:'2027-01-10', status:'todo', src:'LINE 12/8 資訊總部' },
   { text:'直播專屬網路頻寬，活動前至少兩週向資訊總部線上平台處申請', groups:['影音組'], due:'2027-01-27', status:'todo', src:'LINE 12/8 資訊總部' },
   { text:'音控 SOP 與音樂清單在 1/31 技術彩排前定稿', groups:['影音組'], due:'2027-01-24', status:'todo', src:'去年檢討' },
+  { text:'2/10 12:20 表演人員＆工作人員合照：先備好椅子、矮凳或階梯，讓前後排拉出層次', groups:['影音組'], due:'2027-02-10', status:'todo', src:'總務組工作內容 12/31' },
   // 宣傳組
   { text:'暖場影片：開場保留、節目中間不串場；製作全真＋忠恕大型活動回顧影片（開場或備用），並公布影片規格', groups:['宣傳組','影音組'], due:'2027-01-23', status:'todo', src:'LINE 12/8' },
   { text:'回報第一波宣傳影片「好了沒？」上 FB 狀況；準備第二波 12/31「數到 2027」', groups:['宣傳組'], due:'2026-12-31', status:'doing', src:'12/7 會議；LINE 12/13' },
@@ -165,11 +167,11 @@ const ACTIONS = [
   { text:'各區回覆初五觀禮人數', groups:['人事組'], due:'2027-01-15', status:'doing', src:'12/7 會議' },
   { text:'收齊技術彩排、總彩排、團拜出席名單；配合公關組統計住宿（乾坤分開）', groups:['人事組'], due:'2027-01-31', status:'doing', src:'總務組工作內容' },
   { text:'交通：停車、接駁、指揮與天曉中隊對接（交通安排屬天隆區）', groups:['人事組','總務組'], due:'2027-01-10', status:'doing', src:'總務組工作內容' },
-  { text:'背心件數補登（天選、至善、天如、天儲、天隆、光輝尚未填）', groups:['總務組'], due:'2027-01-17', status:'todo', src:'總務組工作內容' },
+  { text:'背心件數補登（天選、至善、天如、天儲、天隆、光輝尚未填）', groups:['總務組'], due:'2027-01-17', status:'todo', src:'總務組工作內容 12/31' },
   { text:'打卡區設計；舞台花卉佈置與道院確認', groups:['場地佈置組'], due:'2027-01-10', status:'doing', src:'12/7 會議' },
 ];
 
-const FLOW = [   // 依總務組工作內容所附流程（12/11）；與 11/2 草案不同處待表演節目組確認
+const FLOW = [   // 依總務組工作內容所附流程（12/31 版，與 12/11 版相同）；與 11/2 草案不同處待表演節目組確認
   ['08:00','60','工作人員準備、暖場影片（音樂）',''],
   ['09:00','5','宣導注意事項',''],
   ['09:05','25','忠恕國樂團','已確認'],
@@ -187,7 +189,7 @@ const FLOW = [   // 依總務組工作內容所附流程（12/11）；與 11/2 �
   ['11:35','15','總領導發金幣、賜福紅包、全體大合照',''],
   ['11:50','15','宣布事項、共同辭駕',''],
   ['12:05','15','禮成、發放便當、善後復原','便當由高級部發放'],
-  ['12:20','','表演人員＆工作人員合照',''],
+  ['12:20','','表演人員＆工作人員合照','由全真影音組負責'],
 ];
 
 const LESSONS = [
@@ -451,7 +453,7 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
 
 
   <section id="flow">
-    <h2>當天流程（12/11 總務組文件版）</h2>
+    <h2>當天流程（12/31 總務組文件版）</h2>
     <p class="lead">表演節目全標「已確認」，結束約 12:20。與 11/2 草案不同（新增扇舞、未列開天闢地），以表演節目組確認為準。黃底＝貴賓時段仍待定，須另備貴賓遲到的 B 版。</p>
     <div class="card" style="overflow-x:auto">
       <table class="tbl flow" id="flowT"><thead><tr><th>時間</th><th>分</th><th>內容</th><th>備註</th></tr></thead><tbody></tbody></table>
@@ -461,7 +463,7 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
 
   <section id="general">
     <h2>總務組工作分配（參健區・天隆區）</h2>
-    <p class="lead">依 12/11 總務組工作內容整理。參健區管總務（採購、借用、場地善後、前棟清潔），天隆區管人數、用餐、交通、住宿；醫務由道院安排，便當由高級部發放。</p>
+    <p class="lead">依 12/31 總務組工作內容整理。參健區管總務（採購、借用、場地善後、前棟清潔），天隆區管人數、用餐、交通、住宿；醫務由忠恕道院安排，便當由高級部發放。</p>
     <div class="two">
       <div class="card">
         <h3 class="gh3">彩排與當天服務人力</h3>
@@ -475,12 +477,12 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
       </div>
       <div class="card">
         <h3 class="gh3">2/9 總彩排・2/10 團拜檢查</h3>
-        <table class="tbl"><thead><tr><th>工作</th><th>器材</th><th>人力</th></tr></thead><tbody>
-          <tr><td>八樓長桌佈置、收送禮儀演練（桌巾 14 條）</td><td>長桌、桌巾、紙杯、礦泉水、紙巾</td><td>5</td></tr>
-          <tr><td>洗手間檢查</td><td>衛生紙、垃圾桶</td><td>6</td></tr>
-          <tr><td>八樓會議廳、前廳、後台清潔</td><td>垃圾袋、抹布</td><td>4</td></tr>
-          <tr><td>寢具收納拍照記錄；2/9 21:00 領寢具、2/10 09:30 收寢具</td><td>手機拍照</td><td>3</td></tr>
-          <tr><td>浴室垃圾清理復原（2/9 22:00、2/10 09:30）</td><td>垃圾袋</td><td>6</td></tr>
+        <table class="tbl"><thead><tr><th>工作</th><th>器材</th><th>2/9<br>人力</th><th>2/10<br>人力</th></tr></thead><tbody>
+          <tr><td>八樓長桌佈置、收送禮儀演練（桌巾 14 條）</td><td>長桌、桌巾、紙杯、礦泉水、紙巾</td><td>5</td><td>2</td></tr>
+          <tr><td>洗手間檢查</td><td>衛生紙、垃圾桶</td><td>6</td><td>2</td></tr>
+          <tr><td>八樓會議廳、前廳、後台清潔</td><td>垃圾袋、抹布</td><td>4</td><td>2</td></tr>
+          <tr><td>寢具收納拍照記錄；2/9 21:00 領寢具、2/10 09:30 收寢具</td><td>手機拍照</td><td>3</td><td>2</td></tr>
+          <tr><td>浴室垃圾清理復原（2/9 22:00、2/10 09:30）</td><td>垃圾袋</td><td>6</td><td>2</td></tr>
         </tbody></table>
       </div>
     </div>
@@ -488,7 +490,7 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
     <div class="two">
       <div class="card">
         <h3 class="gh3">背心借用（約 250 件）</h3>
-        <p style="margin:0 0 6px;font-size:14px">各區向總務（參健區）領取與歸還，<b>歸還前洗乾淨</b>。</p>
+        <p style="margin:0 0 6px;font-size:14px">各區到<b>一樓登記</b>領取，用完由登記窗口收回，<b>歸還前洗乾淨</b>。</p>
         <table class="tbl"><tbody>
           <tr><td>天龍區</td><td>50 件</td><td>德容區</td><td>22 件</td></tr>
           <tr><td>參健區</td><td>30 件</td><td>天惠單位（自領）</td><td>36 件</td></tr>
@@ -496,7 +498,7 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
         </tbody></table>
       </div>
       <div class="card">
-        <h3 class="gh3">團拜結束後打掃分區（每區 6 人）</h3>
+        <h3 class="gh3">2/10 團拜結束後打掃分區（每處 6 人）</h3>
         <table class="tbl"><tbody>
           <tr><td>佛堂、祖師殿</td><td>天龍</td></tr>
           <tr><td>各寢室遺留物品與垃圾</td><td>天隆</td></tr>
@@ -508,6 +510,11 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
           <tr><td>一樓、大門口及外圍</td><td>德容</td></tr>
         </tbody></table>
       </div>
+    </div>
+    <div style="height:12px"></div>
+    <div class="card">
+      <h3 class="gh3">表演人員＆工作人員合照（2/10 12:20）</h3>
+      <p style="margin:0;font-size:14px">由<b>全真影音組</b>負責。準備椅子、矮凳或利用階梯，讓前後排有高低層次，不要只靠硬蹲。</p>
     </div>
     <p class="note">住宿：1 月底前收齊技術彩排、總彩排、團拜出席名單；1/31、2/9 辦理寢室與盥洗安排，入住時發住宿分配表與注意事項；各區自行鋪床，起床後寢具歸位。</p>
   </section>
@@ -559,7 +566,7 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
 </main>
 
 <footer><div class="wrap">
-  資料更新：<span id="upd"></span>｜來源：116 年新春團拜第 1–5 次籌備會議紀錄、2027 籌備規劃檔（9/7 版）、宣傳組工作整理、直播器材採購案、總務組工作內容、LINE 團隊群組、115 年檢討會議紀錄。<br>
+  資料更新：<span id="upd"></span>（本次更新總務組工作分配）｜來源：116 年新春團拜第 1–5 次籌備會議紀錄、2027 籌備規劃檔（9/7 版）、宣傳組工作整理、直播器材採購案、總務組工作內容、LINE 團隊群組、115 年檢討會議紀錄。<br>
   本頁僅供籌備團隊內部參考，請勿轉傳至公開群組。
 </div></footer>
 
@@ -660,7 +667,7 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
 
   // lights
   const order = {late:0,warn:1,ok:2};
-  $('#statusLead').textContent = `截至 ${md(UPDATED)}：落後 ${lateN} 項、注意 ${STATUS.filter(s=>s.light==='warn').length} 項、正常 ${STATUS.filter(s=>s.light==='ok').length} 項。落後項目排在最前面。`;
+  $('#statusLead').textContent = `截至 ${md(STATUS_DATE)}：落後 ${lateN} 項、注意 ${STATUS.filter(s=>s.light==='warn').length} 項、正常 ${STATUS.filter(s=>s.light==='ok').length} 項。落後項目排在最前面。`;
   $('#lights').innerHTML = STATUS.slice().sort((a,b)=>order[a.light]-order[b.light]).map(s =>
     `<div class="light ${s.light}"><h3><span class="lt"><i class="lamp ${s.light}" aria-hidden="true"></i>${esc(s.area)}</span><span class="pill ${s.light}">${LT[s.light]}</span></h3><p>${esc(s.note)}</p></div>`).join('');
 
